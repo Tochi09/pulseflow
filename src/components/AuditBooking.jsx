@@ -2,6 +2,9 @@ import { useState, useEffect } from 'react';
 import { Calendar, CheckCircle2, Sparkles, ArrowRight, Activity } from 'lucide-react';
 import Reveal from './Reveal';
 
+const WHATSAPP_URL =
+  'https://wa.me/2349072534867?text=Hi%20Tochukwu%2C%20I%20need%20a%20website%20built%20and%20wanted%20to%20reach%20out.';
+
 export default function AuditBooking({ roiSnapshot, selectedPlan }) {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
@@ -30,14 +33,14 @@ export default function AuditBooking({ roiSnapshot, selectedPlan }) {
   return (
     <footer
       id="book-audit"
-      className="border-t border-zinc-200 bg-white pt-20 pb-12 transition-colors dark:border-zinc-800 dark:bg-zinc-950 sm:pt-24"
+      className="border-t border-zinc-200/80 bg-[#F3F4F8] pt-20 pb-20 transition-colors dark:border-zinc-800 dark:bg-zinc-950 sm:pt-24 sm:pb-12"
     >
       <div className="mx-auto max-w-5xl px-4 sm:px-6">
         <Reveal>
-          <div className="rounded-3xl border border-zinc-200 bg-[#FAFAFA] p-6 dark:border-zinc-800 dark:bg-zinc-900 sm:p-10">
+          <div className="rounded-3xl border border-zinc-200/90 bg-white p-6 shadow-[0_24px_60px_-15px_rgba(15,23,42,0.08)] dark:border-zinc-800 dark:bg-zinc-900 sm:p-10">
             <div className="grid gap-10 lg:grid-cols-12">
               <div className="lg:col-span-5">
-                <div className="inline-flex items-center gap-2 rounded-full border border-zinc-200 bg-white px-3 py-1 font-mono text-xs text-zinc-700 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-300">
+                <div className="inline-flex items-center gap-2 rounded-full border border-zinc-200 bg-[#F8F9FC] px-3 py-1 font-mono text-xs text-zinc-700 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-300">
                   <Calendar className="h-3.5 w-3.5 text-indigo-600 dark:text-indigo-400" />
                   15-Min Architecture Audit
                 </div>
@@ -63,7 +66,7 @@ export default function AuditBooking({ roiSnapshot, selectedPlan }) {
 
               <div className="lg:col-span-7">
                 {submitted ? (
-                  <div className="flex h-full flex-col items-start justify-center rounded-2xl border border-emerald-200 bg-white p-8 dark:border-emerald-500/30 dark:bg-zinc-950">
+                  <div className="flex h-full flex-col items-start justify-center rounded-2xl border border-emerald-200 bg-[#F8F9FC] p-8 dark:border-emerald-500/30 dark:bg-zinc-950">
                     <div className="rounded-full bg-emerald-50 p-3 text-emerald-600 dark:bg-emerald-500/15 dark:text-emerald-400">
                       <CheckCircle2 className="h-7 w-7" />
                     </div>
@@ -75,7 +78,7 @@ export default function AuditBooking({ roiSnapshot, selectedPlan }) {
                       <span className="font-semibold text-zinc-950 dark:text-white">{email}</span>.
                     </p>
                     {bottleneck && (
-                      <div className="mt-4 w-full rounded-xl border border-zinc-200 bg-zinc-50 p-3.5 font-mono text-xs text-indigo-700 dark:border-zinc-800 dark:bg-zinc-900 dark:text-indigo-300">
+                      <div className="mt-4 w-full rounded-xl border border-zinc-200 bg-white p-3.5 font-mono text-xs text-indigo-700 dark:border-zinc-800 dark:bg-zinc-900 dark:text-indigo-300">
                         Attached Brief: {bottleneck}
                       </div>
                     )}
@@ -90,7 +93,7 @@ export default function AuditBooking({ roiSnapshot, selectedPlan }) {
                 ) : (
                   <form
                     onSubmit={handleSubmit}
-                    className="space-y-4 rounded-2xl border border-zinc-200 bg-white p-6 shadow-xs dark:border-zinc-800 dark:bg-zinc-950 sm:p-8"
+                    className="space-y-4 rounded-2xl border border-zinc-200/90 bg-[#F8F9FC] p-6 dark:border-zinc-800 dark:bg-zinc-950 sm:p-8"
                   >
                     {(roiSnapshot || selectedPlan) && (
                       <div className="flex items-center gap-2 rounded-xl border border-indigo-200 bg-indigo-50 px-3.5 py-2.5 text-xs text-indigo-900 dark:border-indigo-500/30 dark:bg-indigo-500/10 dark:text-indigo-200">
@@ -114,7 +117,7 @@ export default function AuditBooking({ roiSnapshot, selectedPlan }) {
                           placeholder="Alex Rivera"
                           value={name}
                           onChange={(e) => setName(e.target.value)}
-                          className="mt-1.5 w-full rounded-xl border border-zinc-200 bg-[#FAFAFA] px-3.5 py-2.5 text-sm text-zinc-950 placeholder-zinc-400 focus:border-indigo-600 focus:bg-white focus:outline-none dark:border-zinc-800 dark:bg-zinc-900 dark:text-white dark:focus:border-indigo-500 dark:focus:bg-zinc-950"
+                          className="mt-1.5 w-full rounded-xl border border-zinc-200 bg-white px-3.5 py-2.5 text-sm text-zinc-950 placeholder-zinc-400 focus:border-indigo-600 focus:bg-white focus:outline-none dark:border-zinc-800 dark:bg-zinc-900 dark:text-white dark:focus:border-indigo-500 dark:focus:bg-zinc-950"
                         />
                       </div>
                       <div>
@@ -131,7 +134,7 @@ export default function AuditBooking({ roiSnapshot, selectedPlan }) {
                           placeholder="alex@company.com"
                           value={email}
                           onChange={(e) => setEmail(e.target.value)}
-                          className="mt-1.5 w-full rounded-xl border border-zinc-200 bg-[#FAFAFA] px-3.5 py-2.5 text-sm text-zinc-950 placeholder-zinc-400 focus:border-indigo-600 focus:bg-white focus:outline-none dark:border-zinc-800 dark:bg-zinc-900 dark:text-white dark:focus:border-indigo-500 dark:focus:bg-zinc-950"
+                          className="mt-1.5 w-full rounded-xl border border-zinc-200 bg-white px-3.5 py-2.5 text-sm text-zinc-950 placeholder-zinc-400 focus:border-indigo-600 focus:bg-white focus:outline-none dark:border-zinc-800 dark:bg-zinc-900 dark:text-white dark:focus:border-indigo-500 dark:focus:bg-zinc-950"
                         />
                       </div>
                     </div>
@@ -149,7 +152,7 @@ export default function AuditBooking({ roiSnapshot, selectedPlan }) {
                         placeholder="e.g., Syncing HubSpot deals to Stripe invoicing and Slack onboarding..."
                         value={bottleneck}
                         onChange={(e) => setBottleneck(e.target.value)}
-                        className="mt-1.5 w-full rounded-xl border border-zinc-200 bg-[#FAFAFA] px-3.5 py-2.5 text-sm text-zinc-950 placeholder-zinc-400 focus:border-indigo-600 focus:bg-white focus:outline-none dark:border-zinc-800 dark:bg-zinc-900 dark:text-white dark:focus:border-indigo-500 dark:focus:bg-zinc-950"
+                        className="mt-1.5 w-full rounded-xl border border-zinc-200 bg-white px-3.5 py-2.5 text-sm text-zinc-950 placeholder-zinc-400 focus:border-indigo-600 focus:bg-white focus:outline-none dark:border-zinc-800 dark:bg-zinc-900 dark:text-white dark:focus:border-indigo-500 dark:focus:bg-zinc-950"
                       />
                     </div>
 
@@ -167,13 +170,28 @@ export default function AuditBooking({ roiSnapshot, selectedPlan }) {
           </div>
         </Reveal>
 
-        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-zinc-200 pt-8 text-xs text-zinc-500 dark:border-zinc-800 sm:flex-row">
+        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-zinc-200 pt-8 text-center text-xs text-zinc-500 dark:border-zinc-800 sm:flex-row sm:text-left">
           <div className="flex items-center gap-2">
             <Activity className="h-4 w-4 text-zinc-950 dark:text-indigo-400" />
             <span className="font-bold text-zinc-950 dark:text-white">PulseFlow Inc.</span>
             <span>· Autonomous Workflow Infrastructure</span>
           </div>
-          <div>© {new Date().getFullYear()} PulseFlow Systems. All rights reserved.</div>
+
+          <a
+            href={WHATSAPP_URL}
+            target="_blank"
+            rel="noreferrer"
+            className="text-zinc-600 transition hover:text-indigo-600 dark:text-zinc-400 dark:hover:text-indigo-400"
+          >
+            Designed & built by{' '}
+            <span className="font-semibold text-zinc-950 dark:text-white">
+              Igwebuike Tochukwu Benjamin
+            </span>{' '}
+            — Want a high-converting site like this?{' '}
+            <span className="font-semibold text-indigo-600 underline dark:text-indigo-400">
+              Let's chat.
+            </span>
+          </a>
         </div>
       </div>
     </footer>

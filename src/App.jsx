@@ -4,6 +4,7 @@ import Hero from './components/Hero';
 import RoiCalculator from './components/RoiCalculator';
 import SecurityAndPricing from './components/SecurityAndPricing';
 import AuditBooking from './components/AuditBooking';
+import PortfolioBadge from './components/PortfolioBadge';
 
 export default function App() {
   const [roiSnapshot, setRoiSnapshot] = useState(null);
@@ -18,6 +19,7 @@ export default function App() {
         <SecurityAndPricing onSelectPlan={setSelectedPlan} />
       </main>
       <AuditBooking roiSnapshot={roiSnapshot} selectedPlan={selectedPlan} />
+      <PortfolioBadge />
     </div>
   );
 }
